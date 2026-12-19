@@ -66,6 +66,7 @@ class DashboardScreen:
         card = widgets.card(parent)
         card.pack(side="left", fill="x", expand=True, padx=(0, 8))
         # Color accent bar at top
-        tk.Frame(card, bg=color, height=3).pack(fill="x", padx=-16, pady=( -16, 8))
+        accent_bar = tk.Frame(card, bg=color, height=3)
+        accent_bar.pack(fill="x", padx=0, pady=(0, 8))
         widgets.label(card, title, size=9, color=theme.TEXT_DIM).pack(anchor="w")
         widgets.label(card, value, size=24, weight="bold", color=color).pack(anchor="w")
