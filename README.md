@@ -1,5 +1,7 @@
 # PIXELPAL - how to run and use this project
 
+A gaming bot to help ease tension with an AI-powered companion.
+
 Welcome! This folder contains the whole PixelPal app: a free, local AI
 gaming & entertainment companion. Everything runs on this PC - no
 subscriptions, no cloud, no paid APIs.
