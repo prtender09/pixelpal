@@ -41,23 +41,39 @@ def scrollable(parent):
     return outer, content
 
 
-def button(parent, text, command, accent=False, width=None):
-    """A flat, modern-looking button (accent=True uses the purple fill).
+def button(parent, text, command, accent=False, width=None, variant="primary"):
+    """A flat, modern-looking button with multiple variants.
 
-    Args: parent is where it goes, text is what it says, command is the
-    function to run when clicked. accent gives it the brighter purple
-    look for the main action on a screen.
+    Args:
+        parent: where it goes
+        text: what it says
+        command: function to run when clicked
+        accent: if True, uses the vibrant accent color (primary action)
+        width: optional fixed width
+        variant: "primary" (purple), "secondary" (card), "success" (green), "danger" (red), "ghost" (transparent)
     """
-    fg = "white"
-    # Pick the fill: purple for the important button, dark card colour otherwise.
-    bg = theme.ACCENT if accent else theme.CARD
-    # relief/bd/flat settings strip the old-style Windows 3D borders,
-    # which is what makes it look flat and modern.
+    fg = theme.TEXT
+    if variant == "primary" or accent:
+        bg = theme.ACCENT
+        active_bg = theme.ACCENT_GLOW
+    elif variant == "success":
+        bg = theme.SUCCESS
+        active_bg = "#16a34a"
+    elif variant == "danger":
+        bg = theme.DANGER
+        active_bg = "#dc2626"
+    elif variant == "ghost":
+        bg = "transparent"
+        active_bg = theme.CARD_HOVER
+    else:  # secondary
+        bg = theme.CARD
+        active_bg = theme.CARD_HOVER
+
     b = tk.Button(
         parent, text=text, command=command, bg=bg, fg=fg,
-        activebackground=theme.CARD_HOVER, activeforeground="white",
+        activebackground=active_bg, activeforeground=fg,
         relief="flat", bd=0, highlightthickness=0, cursor="hand2",
-        font=theme.font(10, "bold"), padx=14, pady=8,
+        font=theme.font(10, "bold"), padx=16, pady=10,
     )
     if width:
         b.config(width=width)
