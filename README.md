@@ -28,6 +28,8 @@ The PixelPal window opens on the Login screen. Create your account on the
     python -m pytest tests -q
 You should see:  37 passed
 
+Open the project page using **Settings > About > Open PixelPal on GitHub**.
+
 ## Review changes before syncing to GitHub
 In VS Code, run the task **Watch GitHub changes (confirm before push)**.
 After a non-ignored file has been unchanged for a few seconds, the task lists

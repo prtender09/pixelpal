@@ -3,7 +3,9 @@
 Pick which local AI model to use, see whether Ollama is online, and
 find the app's about info. Everything stays on this PC.
 """
+import webbrowser
 import tkinter as tk
+from tkinter import messagebox
 from src import ollama_handler, config, database
 from src.ui import theme, widgets
 
@@ -56,10 +58,30 @@ class SettingsScreen:
         widgets.label(about, f"v{config.APP_VERSION} · Local AI gaming companion. "
                       "Free, open, no accounts, no cloud.", size=9,
                       color=theme.MUTED, justify="left").pack(anchor="w", pady=(4, 0))
+        self.github_button = widgets.button(
+            about, "Open PixelPal on GitHub", self._open_github
+        )
+        self.github_button.pack(anchor="w", pady=(8, 0))
 
         widgets.button(c, "Log out", lambda: app.logout(),
                        accent=True).pack(anchor="w", pady=(6, 0))
         return frame
+
+    def _open_github(self):
+        """Open the project's GitHub page in the user's default browser."""
+        try:
+            opened = webbrowser.open(config.GITHUB_URL)
+        except webbrowser.Error as error:
+            messagebox.showerror(
+                "Could not open GitHub",
+                f"Open this link in your browser:\n{config.GITHUB_URL}\n\n{error}",
+            )
+            return
+        if not opened:
+            messagebox.showerror(
+                "Could not open GitHub",
+                f"Open this link in your browser:\n{config.GITHUB_URL}",
+            )
 
     def _reload(self, app, ai_card):
         """Re-fetch the model list and update the dropdown in place.

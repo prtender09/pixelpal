@@ -63,6 +63,22 @@ def test_settings_refresh_keeps_layout(app):
     settings._reload(app, None)  # no longer destroys/recreates the menu
 
 
+def test_settings_github_button_opens_project_page(app, monkeypatch):
+    from src import config
+
+    app.navigate("settings")
+    settings = app.get_screen("settings")
+    opened_urls = []
+    monkeypatch.setattr(
+        "src.ui.screens.settings.webbrowser.open",
+        lambda url: opened_urls.append(url) or True,
+    )
+
+    settings.github_button.invoke()
+
+    assert opened_urls == [config.GITHUB_URL]
+
+
 def test_chat_offline_command_end_to_end(app):
     """Type /joke in the chat box and verify a joke bubble shows up,
     entirely without Ollama running (offline path)."""

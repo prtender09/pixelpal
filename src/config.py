@@ -34,6 +34,7 @@ DATA_DIR = os.path.join(BASE, "data")
 # App identity, used in window titles and the About card.
 APP_NAME = "PixelPal"
 APP_VERSION = "0.1.0"
+GITHUB_URL = "https://github.com/prtender09/pixelpal"
 
 # Ollama local AI endpoint (always on this PC, no cloud, no API key).
 # Ollama is a free program that runs AI models locally; it listens here.
