@@ -19,8 +19,10 @@ def scrollable(parent):
     canvas = tk.Canvas(outer, bg=theme.BG, highlightthickness=0, bd=0)
     vsb = tk.Scrollbar(outer, orient="vertical", command=canvas.yview)
     content = tk.Frame(canvas, bg=theme.BG)
-    # Whenever the content resizes, re-tell the canvas how much it can scroll.
-    content.bind("<Configure>", lambda e: canvas.configure(scrollregion=canvas.bbox("all")))
+
+    def _on_content_configure(e):
+        canvas.configure(scrollregion=canvas.bbox("all"))
+    content.bind("<Configure>", _on_content_configure)
 
     canvas.pack(side="left", fill="both", expand=True)
     vsb.pack(side="right", fill="y")
@@ -29,7 +31,12 @@ def scrollable(parent):
     # Put the content frame "on top of" the canvas, anchored top-left.
     window = canvas.create_window((0, 0), window=content, anchor="nw")
     # Keep the content exactly as wide as the visible area (no horizontal scroll).
-    content.bind("<Configure>", lambda e: canvas.itemconfigure(window, width=e.width))
+    def _on_canvas_configure(e):
+        canvas.itemconfigure(window, width=e.width)
+    canvas.bind("<Configure>", _on_canvas_configure)
+
+    # Initial scrollregion setup
+    outer.after_idle(lambda: canvas.configure(scrollregion=canvas.bbox("all")))
 
     return outer, content
 
