@@ -19,8 +19,7 @@ class HistoryScreen:
         signed-in user and for jumping to the chat screen on "Open").
         """
         self.app = app
-        frame = widgets.scrollable(parent)
-        c = frame
+        frame, c = widgets.scrollable(parent)
         widgets.label(c, "Chat history", size=20, weight="bold").pack(anchor="w")
         widgets.label(c, "Every conversation you've had is saved right here, on this PC.",
                       size=10, color=theme.MUTED).pack(anchor="w", pady=(0, 12))

@@ -20,8 +20,7 @@ class GamingScreen:
         window).
         """
         self.app = app
-        frame = widgets.scrollable(parent)
-        c = frame
+        frame, c = widgets.scrollable(parent)
         # Make sure the starter catalogue exists before showing anything.
         games.ensure_catalogue()
 

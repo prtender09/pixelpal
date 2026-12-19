@@ -21,8 +21,7 @@ class QuizScreen:
         """
         self.app = app
         self._answers = {}  # question index -> its radio-button choice
-        frame = widgets.scrollable(parent)
-        c = frame
+        frame, c = widgets.scrollable(parent)
 
         widgets.label(c, "Quiz", size=20, weight="bold").pack(anchor="w")
         widgets.label(c, "Answer a few questions, beat your best score, have a go!",

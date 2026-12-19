@@ -20,8 +20,7 @@ class SettingsScreen:
         signed-in user's id and for logging out).
         """
         self.app = app
-        frame = widgets.scrollable(parent)
-        c = frame
+        frame, c = widgets.scrollable(parent)
         widgets.label(c, "Settings", size=20, weight="bold").pack(anchor="w")
         widgets.label(c, "Nothing you change here ever leaves this PC.",
                       size=10, color=theme.MUTED).pack(anchor="w", pady=(0, 12))

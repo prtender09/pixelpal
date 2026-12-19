@@ -19,8 +19,7 @@ class ProfileScreen:
         signed-in user's details and for logging out after deletion).
         """
         self.app = app
-        frame = widgets.scrollable(parent)
-        c = frame
+        frame, c = widgets.scrollable(parent)
         # u is the signed-in user's dict: {"id", "username", "email"}.
         u = app.user
 

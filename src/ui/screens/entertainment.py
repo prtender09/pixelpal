@@ -20,8 +20,7 @@ class EntertainmentScreen:
         needed here, but every screen gets it the same way).
         """
         self.app = app
-        frame = widgets.scrollable(parent)
-        c = frame
+        frame, c = widgets.scrollable(parent)
         # Make sure starter picks exist before showing anything.
         entertainment.ensure_catalogue()
 
