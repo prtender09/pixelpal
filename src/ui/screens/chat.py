@@ -59,18 +59,31 @@ class ChatScreen:
         # ---- message log ----
         # The log is a canvas with a frame of chat bubbles drawn onto it,
         # so it can scroll no matter how long the conversation gets.
-        log = tk.Canvas(frame, bg=theme.BG, highlightthickness=0, bd=0)
-        vsb = tk.Scrollbar(frame, orient="vertical", command=log.yview)
+        container = tk.Frame(frame, bg=theme.BG)
+        container.grid(row=1, column=0, sticky="nsew")
+        container.grid_columnconfigure(0, weight=1)
+        container.grid_rowconfigure(0, weight=1)
+
+        log = tk.Canvas(container, bg=theme.BG, highlightthickness=0, bd=0)
+        vsb = tk.Scrollbar(container, orient="vertical", command=log.yview)
         log.configure(yscrollcommand=vsb.set)
-        log.grid(row=1, column=0, sticky="nsew")
-        vsb.grid(row=1, column=1, sticky="ns")
+        log.grid(row=0, column=0, sticky="nsew")
+        vsb.grid(row=0, column=1, sticky="ns")
         self.msg_frame = tk.Frame(log, bg=theme.BG)
         self._win = log.create_window((0, 0), window=self.msg_frame, anchor="nw")
+
+        # Ensure the canvas scrolls with the mouse wheel
+        def _on_mousewheel(event):
+            log.yview_scroll(int(-1*(event.delta/120)), "units")
+        log.bind_all("<MouseWheel>", _on_mousewheel)
+
         # Keep the bubble frame as wide as the visible area, and re-measure
         # the scrollable region whenever anything is added.
-        self.msg_frame.bind("<Configure>",
-                            lambda e: log.itemconfigure(self._win, width=e.width)
-                            or log.configure(scrollregion=log.bbox("all")))
+        def _configure_window(e):
+            log.itemconfigure(self._win, width=e.width)
+            log.configure(scrollregion=log.bbox("all"))
+
+        self.msg_frame.bind("<Configure>", _configure_window)
         self.log = log
 
         # ---- input row (bottom of chat area) ----
@@ -232,20 +245,37 @@ class ChatScreen:
         card_bg = theme.ACCENT_2 if is_user else "#231a3a"  # purple-tinted card for AI
         text_color = theme.TEXT
         name_color = theme.TEXT_DIM
-        bubble = tk.Frame(self.msg_frame, bg=card_bg, padx=14, pady=10,
+
+        # Container to hold the bubble and align it correctly
+        outer = tk.Frame(self.msg_frame, bg=theme.BG)
+        outer.pack(fill="x", padx=16, pady=6)
+
+        bubble = tk.Frame(outer, bg=card_bg, padx=14, pady=10,
                           highlightthickness=1, highlightbackground=theme.CARD_HOVER)
-        # "e"/"w" anchor = user bubbles sit on the right, bot bubbles on the left.
-        bubble.pack(anchor="e" if is_user else "w", side="top", fill="x",
-                    padx=16, pady=6)
+
+        # Use pack inside the outer frame to align the bubble
+        bubble.pack(anchor="e" if is_user else "w")
+
         # Name + time
         name_frame = tk.Frame(bubble, bg=card_bg)
         name_frame.pack(fill="x", pady=(0, 4))
         widgets.label(name_frame, "You" if is_user else "✨ PixelPal",
                       size=8, color=name_color, bg=card_bg).pack(side="left")
-        body = widgets.label(bubble, text, size=11, color=text_color, bg=card_bg)
-        body.wraplength = 580
-        body.config(justify="left")
+
+        # Create a text widget instead of a label for better wrapping and selection
+        # Or just use a label but make sure wraplength is large enough or dynamic
+        body = tk.Label(bubble, text=text, font=theme.font(11),
+                       fg=text_color, bg=card_bg, justify="left",
+                       wraplength=500) # We'll update this on resize
         body.pack(anchor="w", pady=(2, 0))
+
+        def _on_bubble_resize(event):
+            # Update wraplength based on current window width
+            new_wrap = max(200, self.app.root.winfo_width() - 400)
+            body.config(wraplength=new_wrap)
+
+        bubble.bind("<Configure>", _on_bubble_resize)
+
         # Scroll straight to the newest message.
         self.log.update_idletasks()
         self.log.yview_moveto(1.0)
