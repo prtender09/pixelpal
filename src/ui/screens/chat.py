@@ -224,25 +224,26 @@ class ChatScreen:
     def _bubble(self, role, text):
         """Draw one message as a chat bubble in the log.
 
-        role is "user" (blue, hugging the right edge) or
-        "assistant" (dark card, left edge).
+        role is "user" (cyan, hugging the right edge) or
+        "assistant" (purple-tinted card, left edge).
         """
         is_user = role == "user"
-        # Users' bubbles get the blue accent; the bot's stay on the card colour.
-        card_bg = theme.ACCENT_2 if is_user else theme.CARD
-        # Text color: pure white on both bubble types for maximum contrast
-        text_color = theme.TEXT  # "#ffffff" - pure white
-        name_color = theme.MUTED  # lighter for name labels
-        bubble = tk.Frame(self.msg_frame, bg=card_bg, padx=12, pady=8,
+        # Users' bubbles get the cyan accent; the bot's get a purple-tinted card
+        card_bg = theme.ACCENT_2 if is_user else "#231a3a"  # purple-tinted card for AI
+        text_color = theme.TEXT
+        name_color = theme.TEXT_DIM
+        bubble = tk.Frame(self.msg_frame, bg=card_bg, padx=14, pady=10,
                           highlightthickness=1, highlightbackground=theme.CARD_HOVER)
         # "e"/"w" anchor = user bubbles sit on the right, bot bubbles on the left.
         bubble.pack(anchor="e" if is_user else "w", side="top", fill="x",
-                    padx=14, pady=4)
-        widgets.label(bubble, "You" if is_user else "PixelPal",
-                      size=8, color=name_color, bg=card_bg).pack(anchor="w")
-        body = widgets.label(bubble, text, size=10, color=text_color, bg=card_bg)
-        # wraplength breaks long text into lines about 520 pixels wide.
-        body.wraplength = 520
+                    padx=16, pady=6)
+        # Name + time
+        name_frame = tk.Frame(bubble, bg=card_bg)
+        name_frame.pack(fill="x", pady=(0, 4))
+        widgets.label(name_frame, "You" if is_user else "✨ PixelPal",
+                      size=8, color=name_color, bg=card_bg).pack(side="left")
+        body = widgets.label(bubble, text, size=11, color=text_color, bg=card_bg)
+        body.wraplength = 580
         body.config(justify="left")
         body.pack(anchor="w", pady=(2, 0))
         # Scroll straight to the newest message.
