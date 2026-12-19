@@ -5,11 +5,15 @@ This is the heart of the app: a chat window where the user can talk to
 the local AI, use offline '/' commands, switch between saved chats, and
 watch each reply appear.
 """
+import queue
+import logging
 import threading
 import tkinter as tk
 from src import database, config
 from src.bot import chatbot
 from src.ui import theme, widgets
+
+logger = logging.getLogger(__name__)
 
 
 class ChatScreen:
@@ -27,6 +31,7 @@ class ChatScreen:
         self.conv_id = None       # which saved conversation is open right now
         self._messages = []       # the open conversation's messages, for the AI's context
         self._busy = False        # True while waiting on the AI, so double-sends can't happen
+        self._reply_queue = queue.Queue()  # thread-safe queue: background thread puts replies here
 
         frame = tk.Frame(parent, bg=theme.BG)
         frame.pack(fill="both", expand=True)
@@ -156,18 +161,41 @@ class ChatScreen:
         bot = chatbot.ChatBot(self.app.user["id"], model=self._model())
         # AI calls can take seconds (tiny CPU model) -> off the main thread.
         threading.Thread(target=self._fetch, args=(bot, text), daemon=True).start()
+        # Start polling the reply queue on the main thread (safe for Tk).
+        self.app.root.after(100, self._poll_replies)
 
     def _fetch(self, bot, text):
-        """Runs in the background thread: ask the AI, then hop back to the
-        main thread to show the answer.
+        """Runs in the background thread: ask the AI, then put the reply
+        in the thread-safe queue for the main thread to pick up.
 
         `self._messages[:-1]` is the context without the message we just
         sent - that gets appended by the chatbot itself.
         """
-        reply = bot.reply(self._messages[:-1], text)
-        # Tk widgets can only be touched from the main thread, so hand
-        # the reply back through app.after (see main_window.App.after).
-        self.app.after(lambda: self._got_reply(reply))
+        try:
+            reply = bot.reply(self._messages[:-1], text)
+        except Exception:
+            logger.exception("Failed to fetch a chat reply")
+            reply = "⚠️ I couldn't generate a reply. Please try again."
+        # Put reply in queue; main thread will process it via _poll_replies.
+        self._reply_queue.put(reply)
+
+    def _poll_replies(self):
+        """Poll the reply queue from the main thread and process any replies.
+
+        This runs on the main thread (via root.after) so it can safely
+        touch Tk widgets. Call this repeatedly while a reply is expected.
+        """
+        if not self.msg_frame.winfo_exists():
+            return
+        try:
+            while True:
+                reply = self._reply_queue.get_nowait()
+                self._got_reply(reply)
+        except queue.Empty:
+            pass
+        # If we're still busy, schedule another poll.
+        if self._busy:
+            self.app.root.after(100, self._poll_replies)
 
     def _got_reply(self, reply):
         """Show the AI's answer and save it (runs on the main thread)."""

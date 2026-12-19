@@ -92,6 +92,36 @@ def test_chat_offline_command_end_to_end(app):
         "the /joke reply never appeared in the chat log"
 
 
+def test_chat_reply_error_unlocks_input(app, monkeypatch, caplog):
+    """A worker failure is logged and shown, and does not leave chat locked."""
+    app.navigate("chat")
+    chat = app.get_screen("chat")
+
+    class BrokenChatBot:
+        def __init__(self, *args, **kwargs):
+            pass
+
+        def reply(self, history, text):
+            raise RuntimeError("chat service failed")
+
+    monkeypatch.setattr("src.ui.screens.chat.chatbot.ChatBot", BrokenChatBot)
+    chat.entry.insert(0, "hello")
+    chat.send()
+
+    deadline = time.monotonic() + 5
+    while chat._busy and time.monotonic() < deadline:
+        app.root.update()
+        time.sleep(0.05)
+
+    assert not chat._busy
+    assert str(chat.entry.cget("state")) == "normal"
+    assert any("couldn't generate a reply" in text.lower()
+               for text in (child.cget("text") for bubble in chat.msg_frame.winfo_children()
+                            for child in bubble.winfo_children()
+                            if isinstance(child, tk.Label)))
+    assert "Failed to fetch a chat reply" in caplog.text
+
+
 def test_new_chat_creates_and_lists_conversation(app):
     app.navigate("chat")
     chat = app.get_screen("chat")
