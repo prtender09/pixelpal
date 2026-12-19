@@ -34,6 +34,9 @@ def scrollable(parent):
     window = canvas.create_window((0, 0), window=content, anchor="nw")
     # Keep the content exactly as wide as the visible area (no horizontal scroll).
     content.bind("<Configure>", lambda e: canvas.itemconfigure(window, width=e.width))
+
+    # Pack the outer frame so the canvas+scrollbar actually appear.
+    outer.pack(fill="both", expand=True)
     return content
 
 
