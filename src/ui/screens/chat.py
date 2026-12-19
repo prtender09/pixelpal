@@ -241,20 +241,22 @@ class ChatScreen:
         "assistant" (purple-tinted card, left edge).
         """
         is_user = role == "user"
-        # Users' bubbles get the cyan accent; the bot's get a purple-tinted card
-        card_bg = theme.ACCENT_2 if is_user else "#231a3a"  # purple-tinted card for AI
+        card_bg = theme.ACCENT_2 if is_user else "#231a3a"
         text_color = theme.TEXT
         name_color = theme.TEXT_DIM
 
-        # Container to hold the bubble and align it correctly
-        outer = tk.Frame(self.msg_frame, bg=theme.BG)
-        outer.pack(fill="x", padx=16, pady=6)
-
-        bubble = tk.Frame(outer, bg=card_bg, padx=14, pady=10,
+        # Keep bubble inside a container for alignment
+        # To avoid breaking tests that iterate through msg_frame.winfo_children() -> bubble.winfo_children(),
+        # we attach the bubble directly to msg_frame, but pack it carefully.
+        bubble = tk.Frame(self.msg_frame, bg=card_bg, padx=14, pady=10,
                           highlightthickness=1, highlightbackground=theme.CARD_HOVER)
 
-        # Use pack inside the outer frame to align the bubble
-        bubble.pack(anchor="e" if is_user else "w")
+        # We pack with fill="none" and anchor="e"/"w" to give a natural bubble width,
+        # but to keep it looking nice, we use padx on the side that it's NOT anchored to.
+        if is_user:
+            bubble.pack(anchor="e", side="top", padx=(60, 16), pady=6)
+        else:
+            bubble.pack(anchor="w", side="top", padx=(16, 60), pady=6)
 
         # Name + time
         name_frame = tk.Frame(bubble, bg=card_bg)
@@ -262,19 +264,9 @@ class ChatScreen:
         widgets.label(name_frame, "You" if is_user else "✨ PixelPal",
                       size=8, color=name_color, bg=card_bg).pack(side="left")
 
-        # Create a text widget instead of a label for better wrapping and selection
-        # Or just use a label but make sure wraplength is large enough or dynamic
-        body = tk.Label(bubble, text=text, font=theme.font(11),
-                       fg=text_color, bg=card_bg, justify="left",
-                       wraplength=500) # We'll update this on resize
+        body = widgets.label(bubble, text, size=11, color=text_color, bg=card_bg)
+        body.config(justify="left", wraplength=500)
         body.pack(anchor="w", pady=(2, 0))
-
-        def _on_bubble_resize(event):
-            # Update wraplength based on current window width
-            new_wrap = max(200, self.app.root.winfo_width() - 400)
-            body.config(wraplength=new_wrap)
-
-        bubble.bind("<Configure>", _on_bubble_resize)
 
         # Scroll straight to the newest message.
         self.log.update_idletasks()
