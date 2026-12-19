@@ -6,16 +6,18 @@ through every screen.
 """
 
 # The "ink" of the app: every color used anywhere in the UI.
-BG = "#0d0f17"          # main window background (the darkest layer, behind everything)
-PANEL = "#141828"       # sidebar / panels
-CARD = "#1d2235"       # cards, buttons
-CARD_HOVER = "#282f4a"  # button hover
-ACCENT = "#7c5cff"      # purple accent - the app's signature color, used for the main actions
-ACCENT_2 = "#4d8dff"    # blue accent - used for "you" in chat, stat tiles, tags
-TEXT = "#ffffff"        # primary text - PURE WHITE for maximum readability on dark backgrounds
-MUTED = "#b8c0d8"       # secondary text - lighter for better visibility
-DANGER = "#ff6b7a"      # errors / destructive
-OK = "#4de0a7"          # success
+BG = "#0a0c14"          # deep midnight - main window background
+PANEL = "#111522"       # sidebar / panels - slightly lighter than BG
+CARD = "#1a1f36"        # cards, buttons - elevated surface
+CARD_HOVER = "#252d4a"  # button hover / pressed state
+ACCENT = "#a855f7"      # vibrant purple - primary brand color
+ACCENT_GLOW = "#d946ef" # bright magenta - glow/hover accent
+ACCENT_2 = "#06b6d4"    # cyan accent - secondary brand color (chat user messages)
+ACCENT_3 = "#f59e0b"    # amber accent - warnings, highlights
+SUCCESS = "#22c55e"     # green - success states
+TEXT = "#f8fafc"        # pure white - primary text
+TEXT_DIM = "#94a3b8"    # slate gray - secondary text
+DANGER = "#ef4444"      # red - errors / destructive
 FONT = "Segoe UI"       # the font family used throughout the app
 
 
