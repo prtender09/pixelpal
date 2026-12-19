@@ -1,0 +1,17 @@
+# Python's working files - never need to be backed up
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# The virtual environment (recreated with pip install -r requirements.txt)
+.venv-1/
+
+# The app's local user data - personal, not source code
+pixelpal.db
+pixelpal.db-journal
+data/*.json.user
+
+# PyInstaller build mess (the finished .exe in dist/ is what you keep)
+build/
+*.spec
+__pycache__

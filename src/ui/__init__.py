@@ -1,0 +1,1 @@
+"""PixelPal - user interface package."""
