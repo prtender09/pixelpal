@@ -16,6 +16,7 @@ ACCENT_2 = "#06b6d4"    # cyan accent - secondary brand color (chat user message
 ACCENT_3 = "#f59e0b"    # amber accent - warnings, highlights
 SUCCESS = "#22c55e"     # green - success states
 TEXT = "#f8fafc"        # pure white - primary text
+MUTED = "#94a3b8"       # slate gray - secondary text (alias for TEXT_DIM)
 TEXT_DIM = "#94a3b8"    # slate gray - secondary text
 DANGER = "#ef4444"      # red - errors / destructive
 FONT = "Segoe UI"       # the font family used throughout the app
