@@ -15,6 +15,7 @@ ACCENT_GLOW = "#d946ef" # bright magenta - glow/hover accent
 ACCENT_2 = "#06b6d4"    # cyan accent - secondary brand color (chat user messages)
 ACCENT_3 = "#f59e0b"    # amber accent - warnings, highlights
 SUCCESS = "#22c55e"     # green - success states
+OK = "#22c55e"          # alias for SUCCESS - used in legacy code
 TEXT = "#f8fafc"        # pure white - primary text
 MUTED = "#94a3b8"       # slate gray - secondary text (alias for TEXT_DIM)
 TEXT_DIM = "#94a3b8"    # slate gray - secondary text
