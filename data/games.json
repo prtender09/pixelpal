@@ -1,0 +1,66 @@
+[
+  {
+    "name": "Stardew Valley",
+    "genre": "Simulation",
+    "platform": "PC",
+    "mode": "singleplayer",
+    "style": "casual",
+    "description": "Relaxing farm life, community, and exploration."
+  },
+  {
+    "name": "Hollow Knight",
+    "genre": "Metroidvania",
+    "platform": "PC",
+    "mode": "singleplayer",
+    "style": "story",
+    "description": "Beautiful 2D action exploration in an underground insect world."
+  },
+  {
+    "name": "Minecraft",
+    "genre": "Sandbox",
+    "platform": "PC",
+    "mode": "singleplayer",
+    "style": "casual",
+    "description": "Build, explore, and survive in a blocky open world."
+  },
+  {
+    "name": "League of Legends",
+    "genre": "MOBA",
+    "platform": "PC",
+    "mode": "multiplayer",
+    "style": "competitive",
+    "description": "5v5 team-based online battles with many champions."
+  },
+  {
+    "name": "The Witcher 3",
+    "genre": "RPG",
+    "platform": "PC",
+    "mode": "singleplayer",
+    "style": "story",
+    "description": "Epic story-driven open-world RPG in a fantasy world."
+  },
+  {
+    "name": "Celeste",
+    "genre": "Platformer",
+    "platform": "PC",
+    "mode": "singleplayer",
+    "style": "casual",
+    "description": "Challenging yet forgiving precision platformer."
+  },
+  {
+    "name": "Terraria",
+    "genre": "Sandbox",
+    "platform": "PC",
+    "mode": "singleplayer",
+    "style": "casual",
+    "description": "2D sandbox with crafting, combat, and massive worlds."
+  },
+  {
+    "name": "Overwatch 2",
+    "genre": "Shooter",
+    "platform": "PC",
+    "mode": "multiplayer",
+    "style": "competitive",
+    "description": "Team-based hero shooter with many playable characters."
+  }
+]

@@ -12,10 +12,10 @@ CARD = "#1d2235"       # cards, buttons
 CARD_HOVER = "#282f4a"  # button hover
 ACCENT = "#7c5cff"      # purple accent - the app's signature color, used for the main actions
 ACCENT_2 = "#4d8dff"    # blue accent - used for "you" in chat, stat tiles, tags
-TEXT = "#e8eaf6"        # primary text (the words you read most)
-MUTED = "#98a0b8"       # secondary text (hints, labels, "small print")
-DANGER = "#ff5c7a"      # errors / destructive
-OK = "#3ddc97"          # success
+TEXT = "#ffffff"        # primary text - PURE WHITE for maximum readability on dark backgrounds
+MUTED = "#b8c0d8"       # secondary text - lighter for better visibility
+DANGER = "#ff6b7a"      # errors / destructive
+OK = "#4de0a7"          # success
 FONT = "Segoe UI"       # the font family used throughout the app
 
 

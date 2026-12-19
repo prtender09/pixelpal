@@ -2,7 +2,7 @@
 	"version": "2.0.0",
 	"tasks": [
 		{
-			"label": "Watch GitHub changes (confirm before push)",
+			"label": "Watch GitHub changes (automatic push)",
 			"type": "shell",
 			"command": "python",
 			"args": [

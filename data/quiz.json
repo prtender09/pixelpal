@@ -1,0 +1,47 @@
+[
+  {
+    "category": "gaming",
+    "difficulty": "easy",
+    "question": "Which game features a farm where you grow crops and befriend villagers?",
+    "correct_answer": "Stardew Valley",
+    "wrong1": "Hollow Knight",
+    "wrong2": "Minecraft",
+    "wrong3": "Overwatch 2"
+  },
+  {
+    "category": "gaming",
+    "difficulty": "easy",
+    "question": "What genre is The Witcher 3?",
+    "correct_answer": "RPG",
+    "wrong1": "MOBA",
+    "wrong2": "Shooter",
+    "wrong3": "Racing"
+  },
+  {
+    "category": "movies",
+    "difficulty": "medium",
+    "question": "Who directed The Grand Budapest Hotel?",
+    "correct_answer": "Wes Anderson",
+    "wrong1": "Christopher Nolan",
+    "wrong2": "Quentin Tarantino",
+    "wrong3": "Martin Scorsese"
+  },
+  {
+    "category": "gaming",
+    "difficulty": "medium",
+    "question": "Which game is known for its 'praise the sun' gesture?",
+    "correct_answer": "Dark Souls",
+    "wrong1": "Elden Ring",
+    "wrong2": "Skyrim",
+    "wrong3": "The Witcher 3"
+  },
+  {
+    "category": "gaming",
+    "difficulty": "hard",
+    "question": "In what year was the original Super Mario Bros. released?",
+    "correct_answer": "1985",
+    "wrong1": "1983",
+    "wrong2": "1987",
+    "wrong3": "1989"
+  }
+]

@@ -36,9 +36,18 @@ class ChatScreen:
         frame = tk.Frame(parent, bg=theme.BG)
         frame.pack(fill="both", expand=True)
 
-        # top bar: new chat + conversation switcher
+        # Grid layout:
+        #   row 0 = top bar (conversation switcher)        - fixed height
+        #   row 1 = message log                            - expands to fill space
+        #   row 2 = input row                              - fixed height
+        frame.grid_rowconfigure(0, weight=0)
+        frame.grid_rowconfigure(1, weight=1)
+        frame.grid_rowconfigure(2, weight=0)
+        frame.grid_columnconfigure(0, weight=1)
+
+        # ---- top bar: new chat + conversation switcher ----
         top = tk.Frame(frame, bg=theme.PANEL, pady=8)
-        top.pack(fill="x")
+        top.grid(row=0, column=0, sticky="ew")
         widgets.label(top, "Your chats", size=10, color=theme.MUTED).pack(side="left", padx=(12, 4))
         self.new_btn = widgets.button(top, "+ New chat", self._new_chat)
         self.new_btn.pack(side="left", padx=4)
@@ -47,35 +56,36 @@ class ChatScreen:
         self.conv_btns = []
         self._refresh_convs()
 
-        # message log
-        # The log is a canvas (like the scrollable widget) with a frame
-        # of chat bubbles drawn onto it, so it can scroll no matter how
-        # long the conversation gets.
+        # ---- message log ----
+        # The log is a canvas with a frame of chat bubbles drawn onto it,
+        # so it can scroll no matter how long the conversation gets.
         log = tk.Canvas(frame, bg=theme.BG, highlightthickness=0, bd=0)
         vsb = tk.Scrollbar(frame, orient="vertical", command=log.yview)
         log.configure(yscrollcommand=vsb.set)
-        log.pack(side="left", fill="both", expand=True)
-        vsb.pack(side="right", fill="y")
+        log.grid(row=1, column=0, sticky="nsew")
+        vsb.grid(row=1, column=1, sticky="ns")
         self.msg_frame = tk.Frame(log, bg=theme.BG)
         self._win = log.create_window((0, 0), window=self.msg_frame, anchor="nw")
-        # Keep the bubble frame as wide as the window, and re-measure the
-        # scrollable area whenever anything is added.
+        # Keep the bubble frame as wide as the visible area, and re-measure
+        # the scrollable region whenever anything is added.
         self.msg_frame.bind("<Configure>",
                             lambda e: log.itemconfigure(self._win, width=e.width)
                             or log.configure(scrollregion=log.bbox("all")))
         self.log = log
 
-        # input row
+        # ---- input row (bottom of chat area) ----
         inp = tk.Frame(frame, bg=theme.BG, pady=10)
-        inp.pack(fill="x")
+        inp.grid(row=2, column=0, sticky="ew")
+        inp.grid_columnconfigure(0, weight=1)  # entry expands horizontally
+
         self.entry = widgets.entry(inp)
-        self.entry.pack(side="left", fill="x", expand=True, padx=(12, 6))
+        self.entry.grid(row=0, column=0, sticky="ew", padx=(12, 6))
         # Enter sends the message, just like the button.
         self.entry.bind("<Return>", lambda e: self.send())
         # The animated "Thinking ..." indicator, shown while the AI replies.
         self.spinner = widgets.Spinner(inp)
-        self.spinner.pack(side="left", padx=4)
-        widgets.button(inp, "Send", self.send, accent=True).pack(side="left", padx=(0, 12))
+        self.spinner.grid(row=0, column=1, padx=4)
+        widgets.button(inp, "Send", self.send, accent=True).grid(row=0, column=2, padx=(0, 12))
 
         # Open a brand-new empty conversation and wait for input.
         self._new_chat()
@@ -220,14 +230,17 @@ class ChatScreen:
         is_user = role == "user"
         # Users' bubbles get the blue accent; the bot's stay on the card colour.
         card_bg = theme.ACCENT_2 if is_user else theme.CARD
+        # Text color: pure white on both bubble types for maximum contrast
+        text_color = theme.TEXT  # "#ffffff" - pure white
+        name_color = theme.MUTED  # lighter for name labels
         bubble = tk.Frame(self.msg_frame, bg=card_bg, padx=12, pady=8,
                           highlightthickness=1, highlightbackground=theme.CARD_HOVER)
         # "e"/"w" anchor = user bubbles sit on the right, bot bubbles on the left.
         bubble.pack(anchor="e" if is_user else "w", side="top", fill="x",
                     padx=14, pady=4)
         widgets.label(bubble, "You" if is_user else "PixelPal",
-                      size=8, color=theme.MUTED, bg=card_bg).pack(anchor="w")
-        body = widgets.label(bubble, text, size=10, bg=card_bg)
+                      size=8, color=name_color, bg=card_bg).pack(anchor="w")
+        body = widgets.label(bubble, text, size=10, color=text_color, bg=card_bg)
         # wraplength breaks long text into lines about 520 pixels wide.
         body.wraplength = 520
         body.config(justify="left")

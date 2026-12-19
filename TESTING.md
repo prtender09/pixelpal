@@ -1,13 +1,13 @@
-# PIXELPAL - Testing Checklist (Phase 10)
+# PIXELPAL - Testing Checklist
 
 Work through this list in order. Tick each item as you pass it.
-The automated tests (37 of them) cover the "data logic" parts;
+The automated tests (44 of them) cover the "data logic" parts;
 this checklist covers the *human* parts - clicking around the real window.
 
 ## 0. Run the automated tests first
 Command (in a terminal inside the project folder):
     .\.venv-1\Scripts\python.exe -m pytest tests -q
-Expected result:  37 passed
+Expected result:  44 passed
 If anything fails, stop here and fix that first - the rest of the
 checklist assumes the data layer is healthy.
 

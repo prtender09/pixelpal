@@ -1,61 +1,103 @@
-# PIXELPAL - how to run and use this project
+# PixelPal - Local AI Gaming & Entertainment Companion
 
-A gaming bot to help ease tension with an AI-powered companion.
+A free, offline-first desktop application for gaming recommendations, entertainment suggestions, quizzes, and AI chat — all running locally on your PC with zero subscriptions.
 
-Welcome! This folder contains the whole PixelPal app: a free, local AI
-gaming & entertainment companion. Everything runs on this PC - no
-subscriptions, no cloud, no paid APIs.
+## What You Need (One-Time Setup)
 
-## What you need (one-time setup, all free)
-1. Python 3 - check with:  python --version
-2. Ollama - a free program that runs AI models on this PC.
-   Install it once, then it sits in your system tray (bottom-right corner).
-   - Install with:  winget install --id Ollama.Ollama
-   - Download the small brain (model) once:  ollama pull llama3.2:1b
-3. This project's virtual environment - already created in .venv-1
+1. **Python 3** — check with `python --version`
+2. **Ollama** — runs AI models locally on your PC
+   - Install: `winget install --id Ollama.Ollama`
+   - Download model: `ollama pull llama3.2:1b`
+3. **Virtual environment** — already created at `.venv-1`
 
-## How to run the app (every time)
-Open a terminal inside this folder (in VS Code: Terminal > New Terminal),
-then type:
+## How to Run
 
-    .\.venv-1\Scripts\Activate.ps1
-    python main.py
+Open a terminal in the project folder and run:
 
-The PixelPal window opens on the Login screen. Create your account on the
-"Create an account" card - it's saved only on this PC.
+```powershell
+.\.venv-1\Scripts\Activate.ps1
+python main.py
+```
 
-## How to check the app's features
-    python -m pytest tests -q
-You should see:  37 passed
+The app opens on the **Login** screen. Create an account (stored locally in SQLite).
 
-Open the project page using **Settings > About > Open PixelPal on GitHub**.
+## Features
 
-## Review changes before syncing to GitHub
-In VS Code, run the task **Watch GitHub changes (confirm before push)**.
-After a non-ignored file has been unchanged for a few seconds, the task lists
-the pending changes and asks before committing and pushing them. Only answer
-`y` after reviewing the list; press Enter or type `n` to keep changes local.
-The repository is public, so approved files will be visible on GitHub.
-Ignored files such as `pixelpal.db` and `.venv-1/` are excluded. Stop the
-watcher with Ctrl+C in its task terminal.
+- **AI Chat** — Talk to a local AI (llama3.2:1b via Ollama)
+- **Offline Commands** — Work without Ollama: `/help`, `/games`, `/joke`, `/quiz`, `/entertainment`
+- **Game Catalogue** — 8 starter games with filters (genre, mode, style), favourites, add/remove
+- **Entertainment** — Movies, TV shows, music picks with category filters + jokes
+- **Quiz** — Multiple-choice questions, 3 difficulties, score tracking, history
+- **Chat History** — Saved conversations, open/delete, persists across restarts
+- **Profile & Settings** — User info, preferences, model selection, account deletion
 
-## What the folders mean
-- main.py      - the app's entry point (run this one)
-- src/         - all the app's code, in plain English (every file explains itself)
-- tests/       - automated checks that prove the app works (37 of them)
-- data/        - optional extra lists (games, quiz, entertainment) you can edit
-- pixelpal.db  - the app's memory (created automatically on first run)
+## Running Tests
 
-## Making a .exe (optional - see Phase 11 notes below)
-    .\.venv-1\Scripts\pyinstaller.exe --onefile --windowed --name PixelPal main.py
-The finished file appears in dist\Pixelpal.exe.
+```powershell
+python -m pytest tests -q
+```
+
+Expected: **44 tests passed** (37 data-layer + 7 UI smoke tests)
+
+## Building the Executable
+
+```powershell
+.\.venv-1\Scripts\python.exe build_exe.exe
+```
+
+Output: `dist/PixelPal.exe` (~15 MB). Ollama must be installed separately on the target machine.
+
+## Project Structure
+
+```
+pixelpal/
+├── main.py              # Entry point
+├── build_exe.py         # PyInstaller build script
+├── check_env.py         # Environment checker
+├── requirements.txt     # Dependencies
+├── README.md            # This file
+├── TESTING.md           # Manual testing checklist
+├── .gitignore           # Excludes db, venv, caches
+├── data/                # Editable JSON seeds (games, entertainment, quiz)
+├── pixelpal.db          # SQLite database (auto-created)
+├── src/
+│   ├── config.py        # Paths, constants, Ollama URL
+│   ├── database.py      # All SQLite operations
+│   ├── auth.py          # Registration, login, preferences
+│   ├── ollama_handler.py # Local Ollama HTTP bridge
+│   ├── bot/
+│   │   ├── chatbot.py   # Chat routing + AI integration
+│   │   └── commands.py  # Offline /commands
+│   ├── features/
+│   │   ├── games.py     # Game catalogue & recommendations
+│   │   ├── entertainment.py # Movies, TV, music, jokes
+│   │   └── quiz.py      # Quiz logic & scoring
+│   └── ui/
+│       ├── theme.py     # Dark theme colors & fonts
+│       ├── widgets.py   # Reusable UI components
+│       ├── main_window.py # App shell, sidebar, navigation
+│       └── screens/     # 10 screen classes
+│           ├── login.py
+│           ├── register.py
+│           ├── dashboard.py
+│           ├── chat.py
+│           ├── gaming.py
+│           ├── entertainment.py
+│           ├── quiz.py
+│           ├── history.py
+│           ├── profile.py
+│           └── settings.py
+└── tests/               # 44 automated tests
+```
 
 ## Troubleshooting
-- "Ollama isn't running" inside the chat? Start Ollama from its tray icon
-  (bottom-right corner of the screen). The offline commands (/help, /games,
-  /quiz, /joke, /entertainment) still work without it.
-- The app's window is blank or a color looks wrong? Restart the app;
-  the first run builds pixelpal.db automatically.
-- Everything the app remembers (accounts, chats, favourites) lives in
-  pixelpal.db in this folder - that's where "user data" persists between
-  app runs.
+
+| Issue | Fix |
+|---|---|
+| "Ollama isn't running" | Start Ollama from tray icon (bottom-right) |
+| AI chat not responding | Run `ollama pull llama3.2:1b` and ensure Ollama is running |
+| Colors hard to see | Theme updated — text is now pure white on dark bubbles |
+| Tests fail | Run `python -m pytest tests -q` — 44 should pass |
+| App won't start | Check `python check_env.py` — should print ENV OK |
+
+All data stays local in `pixelpal.db`. No cloud, no accounts, no paid APIs.

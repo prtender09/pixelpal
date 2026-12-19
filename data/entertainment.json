@@ -1,0 +1,27 @@
+[
+  {
+    "category": "movie",
+    "title": "The Grand Budapest Hotel",
+    "description": "Colorful Wes Anderson caper with sharp writing."
+  },
+  {
+    "category": "movie",
+    "title": "Spider-Man: Into the Spider-Verse",
+    "description": "Animated superhero film famous for its visual style."
+  },
+  {
+    "category": "tv",
+    "title": "Frieren: Beyond Journey's End",
+    "description": "Quiet fantasy series about an elf mage after the quest."
+  },
+  {
+    "category": "tv",
+    "title": "The Bear",
+    "description": "High-energy drama set in a Chicago restaurant."
+  },
+  {
+    "category": "music",
+    "title": "Minecraft soundtrack",
+    "description": "Calm, ambient game music great for relaxing."
+  }
+]

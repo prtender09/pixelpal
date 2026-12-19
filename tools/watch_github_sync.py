@@ -9,7 +9,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 POLL_SECONDS = 1
-QUIET_SECONDS = 3
+QUIET_SECONDS = 10
 COAUTHOR = "Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>"
 
 
@@ -70,16 +70,18 @@ def push_changes():
     if not branch:
         raise GitError("Cannot push while HEAD is detached.")
     git("push", "origin", branch)
-    print(f"Pushed the approved changes to origin/{branch}.")
+    print(f"Pushed changes to origin/{branch}.")
 
 
 def watch():
     print(f"Watching {ROOT}")
-    print("Ignored files stay excluded. Press Ctrl+C in this terminal to stop.")
+    print(
+        "Automatically pushing non-ignored changes after 10 seconds of inactivity. "
+        "Press Ctrl+C in this terminal to stop."
+    )
 
     current_snapshot = snapshot()
     last_change = time.monotonic() if pending_changes() else None
-    last_prompted_snapshot = None
 
     while True:
         time.sleep(POLL_SECONDS)
@@ -89,42 +91,20 @@ def watch():
         if updated_snapshot != current_snapshot:
             current_snapshot = updated_snapshot
             last_change = now
-            last_prompted_snapshot = None
 
         changes = pending_changes()
         if not changes:
             last_change = None
-            last_prompted_snapshot = None
             continue
 
-        if (
-            last_change is None
-            or now - last_change < QUIET_SECONDS
-            or last_prompted_snapshot == current_snapshot
-        ):
+        if last_change is None or now - last_change < QUIET_SECONDS:
             continue
 
-        print("\nPending changes:")
+        print("\nDetected changes; pushing to GitHub:")
         print(changes)
-        answer = input("Commit and push these changes to the public repository? [y/N] ")
-        approved_snapshot = current_snapshot
-        last_prompted_snapshot = approved_snapshot
-
-        if answer.strip().lower() not in {"y", "yes"}:
-            print("Not pushed. Edit a file to trigger another review.")
-            continue
-
-        if snapshot() != approved_snapshot:
-            print("Files changed during confirmation; review the new state instead.")
-            current_snapshot = snapshot()
-            last_change = time.monotonic()
-            last_prompted_snapshot = None
-            continue
-
         push_changes()
         current_snapshot = snapshot()
         last_change = None
-        last_prompted_snapshot = None
 
 
 def main():
