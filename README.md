@@ -28,6 +28,15 @@ The PixelPal window opens on the Login screen. Create your account on the
     python -m pytest tests -q
 You should see:  37 passed
 
+## Review changes before syncing to GitHub
+In VS Code, run the task **Watch GitHub changes (confirm before push)**.
+After a non-ignored file has been unchanged for a few seconds, the task lists
+the pending changes and asks before committing and pushing them. Only answer
+`y` after reviewing the list; press Enter or type `n` to keep changes local.
+The repository is public, so approved files will be visible on GitHub.
+Ignored files such as `pixelpal.db` and `.venv-1/` are excluded. Stop the
+watcher with Ctrl+C in its task terminal.
+
 ## What the folders mean
 - main.py      - the app's entry point (run this one)
 - src/         - all the app's code, in plain English (every file explains itself)
