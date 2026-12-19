@@ -78,8 +78,10 @@ class App:
             cls = SCREENS[name]
             container = tk.Frame(self.content, bg=theme.BG)
             screen = cls()
-            # build() fills the container with the screen's widgets.
-            screen.build(container, self)
+            # build() returns the outer frame with the canvas+scrollbar.
+            # Pack it into the container so it fills the available space.
+            outer = screen.build(container, self)
+            outer.pack(fill="both", expand=True)
             self._screens[name] = screen
             self._containers[name] = container
         return self._screens[name]
