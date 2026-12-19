@@ -10,24 +10,20 @@ from src.ui import theme
 
 def scrollable(parent):
     """A frame containing a canvas + inner content frame that scrolls when its
-    content is taller than the window. Returns the inner content frame -
-    build your screen's widgets inside it.
+    content is taller than the window. Returns (outer_frame, content_frame).
 
-    How it works: the canvas is like a big scrollable sheet of paper, and
-    the content frame is what actually gets drawn onto it. A scrollbar on
-    the right lets the user move up and down that sheet.
+    The outer_frame contains the canvas+scrollbar and should be packed/gridded
+    by the caller. Build your screen's widgets inside the content_frame.
     """
     outer = tk.Frame(parent, bg=theme.BG)
     canvas = tk.Canvas(outer, bg=theme.BG, highlightthickness=0, bd=0)
     vsb = tk.Scrollbar(outer, orient="vertical", command=canvas.yview)
     content = tk.Frame(canvas, bg=theme.BG)
     # Whenever the content resizes, re-tell the canvas how much it can scroll.
-    # bbox("all") measures the total size of everything drawn on the canvas.
     content.bind("<Configure>", lambda e: canvas.configure(scrollregion=canvas.bbox("all")))
 
     canvas.pack(side="left", fill="both", expand=True)
     vsb.pack(side="right", fill="y")
-    # Link the scrollbar and the canvas so moving one moves the other.
     canvas.configure(yscrollcommand=vsb.set)
 
     # Put the content frame "on top of" the canvas, anchored top-left.
@@ -35,9 +31,7 @@ def scrollable(parent):
     # Keep the content exactly as wide as the visible area (no horizontal scroll).
     content.bind("<Configure>", lambda e: canvas.itemconfigure(window, width=e.width))
 
-    # Pack the outer frame so the canvas+scrollbar actually appear.
-    outer.pack(fill="both", expand=True)
-    return content
+    return outer, content
 
 
 def button(parent, text, command, accent=False, width=None):

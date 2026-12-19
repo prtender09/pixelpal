@@ -20,8 +20,7 @@ class DashboardScreen:
         app is the App object (used to look up the signed-in user and
         to jump between screens).
         """
-        frame = widgets.scrollable(parent)  # scrollable in case the window is small
-        c = frame
+        frame, c = widgets.scrollable(parent)  # scrollable in case the window is small
 
         # Personalised greeting - app.user holds the signed-in user's dict.
         widgets.label(c, f"Welcome back, {app.user['username']}", size=22, weight="bold").pack(anchor="w")
